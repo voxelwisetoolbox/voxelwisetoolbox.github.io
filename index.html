@@ -107,12 +107,12 @@
 
     <div class="code-body" id="codeBody">
       <!-- Code lines -->
-      <div class="code-line"><span class="ln">1</span><span class="lc"><span class="c-v">n_subj</span> = <span class="c-n">5</span>;  <span class="c-v">r_maps</span> = <span class="c-f">zeros</span>(<span class="c-n">228453</span>, <span class="c-v">n_subj</span>);</span></div>
+      <div class="code-line"><span class="ln">1</span><span class="lc"><span class="c-v">n_subj</span> = <span class="c-n">5</span>;  <span class="c-v">r_maps</span> = <span class="c-f">[]</span>(<span class="c-n"></span>, <span class="c-v"></span>);</span></div>
       <div class="code-line"><span class="ln">2</span><span class="lc"><span class="c-v">seed</span>   = <span class="c-f">fmri_sub2ind</span>(<span class="c-f">fmri_mni2sub</span>([-<span class="c-n">24</span> -<span class="c-n">18</span> -<span class="c-n">18</span>]));</span></div>
       <div class="code-line"><span class="ln"> </span><span class="lc"> </span></div>
       <div class="code-line"><span class="ln">3</span><span class="lc"><span class="c-k">for</span> <span class="c-v">s</span> = <span class="c-n">1</span>:<span class="c-v">n_subj</span></span></div>
       <div class="code-line"><span class="ln">4</span><span class="lc">  [<span class="c-v">vol</span>,~] = <span class="c-f">fmri_readnii</span>(<span class="c-f">sprintf</span>(<span class="c-s">'sub-%02d_bold.nii'</span>,<span class="c-v">s</span>));</span></div>
-      <div class="code-line"><span class="ln">5</span><span class="lc">  <span class="c-v">data</span>   = <span class="c-f">fmri_vol2vect</span>(<span class="c-v">vol</span>);  <span class="c-c">% → 228453 × T</span></span></div>
+      <div class="code-line"><span class="ln">5</span><span class="lc">  <span class="c-v">data</span>   = <span class="c-f">fmri_vol2vect</span>(<span class="c-v">vol</span>);  <span class="c-c">% → voxels × T</span></span></div>
       <div class="code-line"><span class="ln">6</span><span class="lc">  <span class="c-v">data</span>   = <span class="c-f">fmri_correctmovement</span>(<span class="c-v">data</span>, <span class="c-f">sprintf</span>(<span class="c-s">'rp_%02d.txt'</span>,<span class="c-v">s</span>));</span></div>
       <div class="code-line"><span class="ln">7</span><span class="lc">  <span class="c-v">data</span>   = <span class="c-f">fmri_detrend</span>(<span class="c-v">data</span>, <span class="c-n">6</span>);</span></div>
       <div class="code-line"><span class="ln">8</span><span class="lc">  <span class="c-v">data</span>   = <span class="c-f">fmri_tempsmooth</span>(<span class="c-v">data</span>, <span class="c-n">4</span>, <span class="c-n">2</span>);  <span class="c-c">% sigma 4 s, TR 2 s</span></span></div>
@@ -164,7 +164,7 @@
   <div class="section-label">Design principles and philosophy</div>
   <h2 style="color:#1a2b5e;">Born from naturalistic neuroscience</h2>
   <div class="feature-cols">
-    <div class="feature"><span class="feature-check">✓</span><span class="feature-text"><strong>Uniform representation.</strong> All functions share a single 228,453-element MNI152 vector; output of any function is valid input to any other.</span></div>
+    <div class="feature"><span class="feature-check">✓</span><span class="feature-text"><strong>Uniform representation.</strong> Every function reads and returns the same MNI152 voxel vector, so any output can feed any other function.</span></div>
     <div class="feature"><span class="feature-check">✓</span><span class="feature-text"><strong>Zero compiled code.</strong> Every function is a short, readable .m file. No MEX, no black-box steps, no hidden state.</span></div>
     <div class="feature"><span class="feature-check">✓</span><span class="feature-text"><strong>Naturalistic-first.</strong> Designed for continuous-feature paradigms where standard GLM pipelines don't apply.</span></div>
     <div class="feature"><span class="feature-check">✓</span><span class="feature-text"><strong>No dependencies.</strong> Base MATLAB R2019a or later. No MathWorks toolboxes, and no SPM: cluster labelling is <code style="font-family:var(--mono);font-size:11px;">fmri_bwlabel</code>, pure MATLAB. A patched NIfTI reader ships with the toolbox.</span></div>
